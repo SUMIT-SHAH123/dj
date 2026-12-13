@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="DJ Aaditya (Aaditya Sah), DJ, tent house and wedding decoration from Madhopur, Rautahat, Nepal. Call 9762802692.">
+<meta property="og:title" content="DJ Aaditya | Madhopur, Rautahat, Nepal">
+<meta property="og:description" content="Live sets, weddings, club nights, tent house and decoration. Call 9762802692.">
+<title>DJ AADITYA · Madhopur · Rautahat · Nepal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#05030a;--neon:#ff2e88;--cyan:#22e4ff;--gold:#d4af37;--violet:#8b5cf6;--text:#f1ecff;--muted:#a79fc4;--border:rgba(255,46,136,.22);--panel:rgba(15,8,30,.6)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{overflow-x:hidden;max-width:100%}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:400 17px/1.6 'Rajdhani',sans-serif}
+a{color:inherit;text-decoration:none;cursor:pointer}
+button{font:inherit;cursor:pointer}
+h1,h2,h3{font-family:'Orbitron',sans-serif;letter-spacing:.04em;line-height:1.15}
+::selection{background:var(--neon);color:#000}
+
+/* background fx */
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none;width:100%;height:100%}
+.floor{position:fixed;left:-50%;width:200%;bottom:-10%;height:50vh;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(255,46,136,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,46,136,.18) 1px,transparent 1px);background-size:60px 60px;transform:perspective(500px) rotateX(60deg);transform-origin:bottom;animation:gridmove 2.5s linear infinite;-webkit-mask-image:linear-gradient(transparent,#000 60%);mask-image:linear-gradient(transparent,#000 60%)}
+.orb{position:fixed;border-radius:50%;filter:blur(110px);opacity:.2;z-index:0;pointer-events:none;width:55vmax;height:55vmax;animation:orb 14s ease-in-out infinite alternate}
+.orb.a{background:var(--neon);top:-18%;left:-18%}
+.orb.b{background:var(--violet);bottom:-20%;right:-18%;animation-delay:-6s}
+#cursor{position:fixed;width:26px;height:26px;border-radius:50%;border:2px solid var(--cyan);pointer-events:none;z-index:999;transform:translate(-50%,-50%);transition:width .25s,height .25s}
+#cursor.hover{width:50px;height:50px;background:rgba(34,228,255,.1)}
+#progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--neon),var(--cyan),var(--gold))}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:18px 0;transition:.35s}
+nav.scrolled{background:rgba(5,3,10,.94);backdrop-filter:blur(14px);padding:12px 0;border-bottom:1px solid var(--border)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;position:relative}
+.logo{font:900 1.1rem Orbitron;letter-spacing:.12em;display:flex;align-items:center;gap:10px;white-space:nowrap}
+.logo b{color:var(--neon);font-weight:900}
+.logo-dot{width:26px;height:26px;border-radius:50%;flex:none;background:conic-gradient(var(--neon),var(--cyan),var(--violet),var(--neon));animation:spin 4s linear infinite;box-shadow:0 0 14px var(--neon)}
+.nav-links{display:flex;gap:26px}
+.nav-links a{font:600 .7rem Orbitron;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);position:relative;transition:.3s}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--neon);transition:width .3s}
+.nav-links a:hover,.nav-links a.active{color:#fff}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.menu-btn{display:none;background:none;border:1px solid var(--border);color:#fff;width:46px;height:46px;border-radius:10px;font-size:1.3rem}
+#mobile{display:none;position:absolute;top:100%;right:18px;width:250px;margin-top:10px;background:#0c0718;border:1px solid var(--neon);border-radius:14px;overflow:hidden;opacity:0;transform:scaleY(0);transform-origin:top;transition:.3s}
+#mobile.open{opacity:1;transform:scaleY(1)}
+#mobile a{display:block;padding:16px 20px;font:600 .8rem Orbitron;letter-spacing:.15em;color:var(--muted);border-bottom:1px solid rgba(255,255,255,.06)}
+#mobile a.active,#mobile a:hover{color:var(--neon)}
+
+/* pages */
+.page{display:none;min-height:100vh;padding:130px 0 90px;position:relative;z-index:2}
+.page.active{display:block;animation:pIn .6s ease}
+@keyframes pIn{from{opacity:0;transform:translateY(16px)}}
+.eyebrow{font:700 .72rem Orbitron;letter-spacing:.32em;color:var(--cyan);text-transform:uppercase;display:block;margin-bottom:10px}
+.sec-title{font:900 clamp(2rem,5vw,3.4rem) Orbitron;text-transform:uppercase;background:linear-gradient(90deg,#fff,var(--neon) 60%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+.head{text-align:center;margin-bottom:54px}
+.bar{width:90px;height:3px;margin:16px auto 0;background:linear-gradient(90deg,var(--neon),var(--cyan));border-radius:3px;box-shadow:0 0 12px var(--neon)}
+.sub{color:var(--muted);max-width:600px;margin:14px auto 0}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+
+/* components */
+.panel{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:16px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:transform .35s,border-color .35s,box-shadow .35s;position:relative;overflow:hidden}
+.panel:hover{transform:translateY(-5px);border-color:var(--neon);box-shadow:0 24px 50px rgba(0,0,0,.55),0 0 30px rgba(255,46,136,.22)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;font:700 .76rem Orbitron;letter-spacing:.14em;text-transform:uppercase;border-radius:10px;border:1px solid var(--neon);color:var(--neon);background:rgba(255,46,136,.08);transition:.3s;text-align:center}
+.btn:hover{color:#fff;box-shadow:0 0 26px rgba(255,46,136,.5);transform:translateY(-2px)}
+.btn.solid{background:var(--neon);color:#000}
+.btn.solid:hover{background:#fff;color:#000}
+.btn.gold{border-color:var(--gold);color:var(--gold);background:rgba(212,175,55,.06)}
+.btn.gold:hover{background:var(--gold);color:#000;box-shadow:0 0 26px rgba(212,175,55,.5)}
+.tag{font:600 .62rem Orbitron;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;border-radius:999px;border:1px solid rgba(34,228,255,.35);color:var(--cyan);background:rgba(34,228,255,.05);display:inline-block}
+.tag.gold{border-color:rgba(212,175,55,.45);color:var(--gold)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.split{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:60px;align-items:center}
+.p-body{padding:30px 26px}
+.p-body h3{font-size:1.15rem;margin-bottom:10px}
+.p-body p{color:var(--muted);font-size:1rem}
+.p-body ul{list-style:none;color:var(--muted);margin-top:12px;font-size:.98rem}
+.p-body li::before{content:'▸ ';color:var(--neon)}
+.num{font:700 .68rem Orbitron;color:var(--cyan);letter-spacing:.18em}
+.meter{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:18px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--neon),var(--cyan));transition:width 1.5s cubic-bezier(.2,.8,.2,1)}
+.genre.in .meter i{width:var(--w)}
+.ico{width:56px;height:56px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin-bottom:18px;border:1px solid var(--neon);background:rgba(255,46,136,.1)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:center}
+.hero-tag{font:700 clamp(.72rem,2vw,.95rem) Orbitron;letter-spacing:.22em;color:var(--cyan);text-transform:uppercase;min-height:1.6em}
+.caret{display:inline-block;width:9px;height:1em;background:var(--cyan);vertical-align:-2px;animation:flick 1s steps(2) infinite}
+.hero h1{font:900 clamp(2.5rem,9vw,6.4rem)/.95 Orbitron;text-transform:uppercase;margin:14px 0 20px;overflow-wrap:anywhere}
+.hero h1 .l{display:inline-block;opacity:0;transform:translateY(50px);animation:in .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:var(--d)}
+.hero h1 .outline{display:block;color:transparent;-webkit-text-stroke:2px var(--cyan);text-shadow:0 0 28px rgba(34,228,255,.3)}
+.hero h1 .pink{color:#fff;text-shadow:0 0 24px rgba(255,46,136,.6)}
+@keyframes in{to{opacity:1;transform:none}}
+.lead{color:var(--muted);max-width:520px;font-size:1.1rem;margin-bottom:30px}
+.lead strong{color:var(--text)}
+.ctas{display:flex;gap:14px;flex-wrap:wrap}
+.disc-wrap{position:relative;width:min(380px,78vw);aspect-ratio:1;margin:0 auto}
+.disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0d0a18 0 3px,#1d1234 3px 4px);border:6px solid #120c20;box-shadow:0 0 60px rgba(255,46,136,.35);animation:spin 6s linear infinite}
+.disc::after{content:'';position:absolute;inset:34%;border-radius:50%;background:conic-gradient(var(--neon),var(--cyan),var(--gold),var(--violet),var(--neon))}
+.disc-label{position:absolute;inset:0;margin:auto;width:56%;height:56%;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 1.4rem Orbitron;color:#fff;z-index:2;text-shadow:0 0 10px #000}
+.arm{position:absolute;top:-8%;right:-4%;width:46%;height:4px;background:linear-gradient(90deg,#999,#fff);transform-origin:right center;transform:rotate(-28deg);animation:arm 3s ease-in-out infinite alternate;border-radius:4px;z-index:3}
+@keyframes arm{to{transform:rotate(-18deg)}}
+.ring{position:absolute;inset:-28px;border-radius:50%;border:1px dashed rgba(34,228,255,.35);animation:spin 20s linear infinite reverse}
+.ring.r2{inset:-56px;border-color:rgba(255,46,136,.25);animation-duration:35s}
+
+/* ticker + stats */
+.ticker{overflow:hidden;border-block:1px solid var(--border);background:rgba(255,46,136,.05);padding:16px 0;white-space:nowrap;margin-top:60px;position:relative;z-index:2}
+.ticker-track{display:inline-flex;gap:46px;animation:ticker 26s linear infinite;font:700 1rem Orbitron;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.ticker-track span:nth-child(even){color:var(--cyan)}
+.stats{margin-top:50px}
+.stat{text-align:center;padding:30px 14px}
+.stat .n{font:900 2.5rem Orbitron;color:var(--neon);text-shadow:0 0 18px rgba(255,46,136,.5)}
+.stat:nth-child(2) .n{color:var(--cyan)}
+.stat:nth-child(3) .n{color:var(--gold)}
+.stat:nth-child(4) .n{color:var(--violet)}
+.stat .l{font:600 .62rem Orbitron;letter-spacing:.22em;color:var(--muted);margin-top:8px;text-transform:uppercase}
+
+/* about / owner photo */
+.photo{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;border:2px solid var(--border);background:radial-gradient(circle at 60% 30%,#ff2e88,transparent 55%),radial-gradient(circle at 30% 80%,#22e4ff,transparent 55%),linear-gradient(160deg,#1a0b33,#070410);display:flex;align-items:center;justify-content:center;box-shadow:0 26px 55px rgba(0,0,0,.6);animation:bob 6s ease-in-out infinite}
+.photo .mono{font:900 clamp(3rem,8vw,5rem) Orbitron;color:rgba(255,255,255,.85);text-shadow:0 0 30px rgba(255,46,136,.7)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.photo .badge{position:absolute;left:16px;bottom:16px;z-index:2;font:700 .6rem Orbitron;letter-spacing:.16em;padding:8px 14px;border-radius:999px;background:rgba(0,0,0,.7);border:1px solid var(--gold);color:var(--gold)}
+@keyframes bob{50%{transform:translateY(-8px)}}
+.about-text h3{font-size:clamp(1.5rem,3.4vw,2.3rem);margin-bottom:16px}
+.about-text p{color:var(--muted);margin-bottom:14px}
+.about-text strong{color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.contacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.contacts a{font:600 .7rem Orbitron;letter-spacing:.1em;padding:11px 16px;border-radius:10px;border:1px solid var(--border);transition:.3s}
+.contacts a:hover{border-color:var(--cyan);color:var(--cyan)}
+
+/* mixes */
+.mix-art{height:180px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.mix-art.a{background:linear-gradient(135deg,#ff2e88,#8b5cf6)}
+.mix-art.b{background:linear-gradient(135deg,#22e4ff,#0055ff)}
+.mix-art.c{background:linear-gradient(135deg,#ffc83d,#ff2e88)}
+.mix-art .t{font:900 1.25rem Orbitron;color:#fff;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.5);position:relative;padding:0 14px}
+.play{position:absolute;right:14px;bottom:14px;width:52px;height:52px;border-radius:50%;background:#000;color:#fff;border:2px solid #fff;font-size:1rem;z-index:2;transition:.3s}
+.play:hover{background:var(--cyan);color:#000;transform:scale(1.08)}
+.eqbars{position:absolute;left:16px;bottom:22px;display:flex;align-items:flex-end;gap:3px;height:24px;opacity:0;transition:opacity .3s}
+.eqbars i{width:4px;height:30%;background:#fff}
+.mix.playing .eqbars{opacity:1}
+.mix.playing .eqbars i{animation:eq .5s ease-in-out infinite alternate}
+.mix.playing .eqbars i:nth-child(2){animation-delay:.15s}.mix.playing .eqbars i:nth-child(3){animation-delay:.3s}.mix.playing .eqbars i:nth-child(4){animation-delay:.1s}
+@keyframes eq{0%{height:15%}100%{height:100%}}
+.mix-meta{display:flex;justify-content:space-between;margin-top:12px;font:600 .6rem Orbitron;letter-spacing:.14em;color:var(--cyan);text-transform:uppercase}
+
+/* videos */
+.vids{align-items:start}
+.vbox video{display:block;width:100%;aspect-ratio:9/16;max-height:620px;object-fit:contain;background:#000}
+
+/* gigs */
+.gigs{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+.gig{display:grid;grid-template-columns:90px minmax(0,1fr) auto;gap:20px;align-items:center;padding:20px 24px}
+.gig .date{font:700 .6rem Orbitron;color:var(--muted);text-align:center;border-right:1px solid var(--border);padding-right:18px}
+.gig .date b{display:block;font-size:1.5rem;color:var(--neon)}
+.gig h3{font-size:1.1rem}
+.gig p{color:var(--muted);font-size:.96rem}
+.status{font:600 .58rem Orbitron;letter-spacing:.12em;padding:8px 12px;border-radius:999px;border:1px solid var(--cyan);color:var(--cyan);white-space:nowrap}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;gap:16px}
+.tile{border-radius:16px;overflow:hidden;position:relative;border:1px solid var(--border);background:linear-gradient(135deg,#ff2e88,#2a0a40)}
+.tile:nth-child(2){background:linear-gradient(135deg,#22e4ff,#0a1a4a)}
+.tile:nth-child(3){background:linear-gradient(135deg,#8b5cf6,#ffc83d)}
+.tile:nth-child(4){background:linear-gradient(45deg,#ffc83d,#ff2e88);grid-column:span 2}
+.tile:nth-child(5){background:linear-gradient(200deg,#22e4ff,#ff2e88)}
+.tile:nth-child(6){background:radial-gradient(circle,#8b5cf6,#070410 75%)}
+.tile:nth-child(7){background:linear-gradient(45deg,#ff2e88,#22e4ff)}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
+.tile:hover img{transform:scale(1.07)}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.85));font:600 .62rem Orbitron;letter-spacing:.12em;text-transform:uppercase;z-index:2}
+
+/* booking */
+.book-list{list-style:none;margin-top:18px;color:var(--text)}
+.book-list li{padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.08)}
+.book-list li::before{content:'✦ ';color:var(--gold)}
+form.panel{padding:36px 32px}
+.field{margin-bottom:18px}
+.field label{display:block;font:700 .6rem Orbitron;letter-spacing:.18em;color:var(--cyan);text-transform:uppercase;margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;background:rgba(0,0,0,.45);border:1px solid rgba(34,228,255,.25);border-radius:10px;padding:12px 14px;color:#fff;font:500 1rem 'Rajdhani',sans-serif;outline:none;transition:.3s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--neon);box-shadow:0 0 16px rgba(255,46,136,.22)}
+.field select option{background:#120822}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.note{font-size:.88rem;color:var(--muted);text-align:center;margin-top:12px}
+
+/* contact */
+.cc{padding:30px 20px;text-align:center;display:block}
+.cc .ci{width:60px;height:60px;margin:0 auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:1px solid var(--neon);color:var(--neon);box-shadow:0 0 20px rgba(255,46,136,.3)}
+.cc:nth-child(2) .ci{border-color:var(--cyan);color:var(--cyan)}
+.cc:nth-child(3) .ci{border-color:var(--gold);color:var(--gold)}
+.cc:nth-child(4) .ci{border-color:var(--violet);color:var(--violet)}
+.cc .k{font:600 .6rem Orbitron;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.cc .v{font-weight:700;font-size:1.05rem;margin-top:6px;overflow-wrap:anywhere}
+.socials{display:flex;justify-content:center;gap:12px;margin-top:44px;flex-wrap:wrap}
+.socials a{width:54px;height:54px;border-radius:14px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font:700 .66rem Orbitron;color:var(--muted);transition:.3s}
+.socials a:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-4px)}
+
+/* footer + misc */
+footer{position:relative;z-index:2;border-top:1px solid var(--border);padding:44px 0 36px;background:rgba(5,3,10,.9)}
+.foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:18px}
+.foot p{color:var(--muted);font-size:.94rem;margin-top:8px}
+.foot small{font:600 .64rem Orbitron;letter-spacing:.16em;color:var(--cyan)}
+.top{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--neon);color:#000;border:none;font-size:1.1rem;z-index:90;opacity:0;transform:translateY(16px);transition:.35s}
+.top.show{opacity:1;transform:none}
+
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes flick{50%{opacity:.35}}
+@keyframes gridmove{to{background-position:0 60px}}
+@keyframes orb{to{transform:translate(6vw,5vh) scale(1.12)}}
+@keyframes ticker{to{transform:translateX(-50%)}}
+
+/* responsive */
+@media (max-width:960px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  #mobile{display:block}
+  .hero,.split,.row2{grid-template-columns:minmax(0,1fr)}
+  .hero{text-align:center;gap:34px}
+  .lead{margin-inline:auto}
+  .ctas{justify-content:center}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:minmax(0,1fr)}
+  .g2{grid-template-columns:minmax(0,1fr)}
+  .split{gap:40px}
+  .photo{max-width:340px;margin:0 auto;width:100%}
+  .disc-wrap{width:270px}
+  .gallery{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
+  .tile:nth-child(4){grid-column:span 2}
+  .gig{grid-template-columns:minmax(0,1fr);text-align:center}
+  .gig .date{border-right:none;padding:0}
+  .page{padding:110px 0 70px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .wrap{padding:0 16px}
+  .g4{grid-template-columns:minmax(0,1fr)}
+  .stat .n{font-size:2rem}
+  .ctas .btn{width:100%}
+  form.panel{padding:24px 18px}
+  .row2{gap:0}
+  .gallery{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .tile:nth-child(4){grid-column:span 2}
+  .logo{font-size:.95rem}
+}
+@media (pointer:coarse){#cursor{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<canvas id="fx"></canvas>
+<div class="orb a"></div><div class="orb b"></div>
+<div class="floor"></div>
+<div id="cursor"></div>
+<div id="progress"></div>
+
+<nav id="nav">
+  <div class="wrap nav-in">
+    <a href="#home" class="logo" data-go="home"><span class="logo-dot"></span>DJ <b>AADITYA</b></a>
+    <div class="nav-links">
+      <a href="#home" data-go="home">Home</a>
+      <a href="#about" data-go="about">About</a>
+      <a href="#genres" data-go="genres">Genres</a>
+      <a href="#services" data-go="services">Services</a>
+      <a href="#mixes" data-go="mixes">Mixes</a>
+      <a href="#videos" data-go="videos">Videos</a>
+      <a href="#gigs" data-go="gigs">Gigs</a>
+      <a href="#gallery" data-go="gallery">Gallery</a>
+      <a href="#book" data-go="book">Book</a>
+      <a href="#contact" data-go="contact">Contact</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+  </div>
+  <div id="mobile">
+    <a href="#about" data-go="about">About</a>
+    <a href="#genres" data-go="genres">Genres</a>
+    <a href="#services" data-go="services">Services</a>
+    <a href="#mixes" data-go="mixes">Mixes</a>
+    <a href="#videos" data-go="videos">Videos</a>
+    <a href="#gigs" data-go="gigs">Gigs</a>
+    <a href="#gallery" data-go="gallery">Gallery</a>
+    <a href="#book" data-go="book">Book</a>
+    <a href="#contact" data-go="contact">Contact</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<section id="home" class="page">
+  <div class="wrap hero">
+    <div>
+      <div class="hero-tag" id="typed"></div>
+      <h1>
+        <span class="pink"><span class="l" style="--d:.1s">D</span><span class="l" style="--d:.2s">J</span></span>
+        <span class="outline"><span class="l" style="--d:.4s">A</span><span class="l" style="--d:.5s">A</span><span class="l" style="--d:.6s">D</span><span class="l" style="--d:.7s">I</span><span class="l" style="--d:.8s">T</span><span class="l" style="--d:.9s">Y</span><span class="l" style="--d:1s">A</span></span>
+      </h1>
+      <p class="lead">Madhopur's own DJ Aaditya brings the heat to weddings, tent house setups, rooftop parties, club nights and stages across Nepal. Bhojpuri, Maithili, Nepali, Hindi and EDM, mixed live. <strong>Call 9762802692.</strong></p>
+      <div class="ctas">
+        <a class="btn solid" href="https://wa.me/9779762802692?text=Hi%20Aaditya%2C%20I%20want%20to%20book%20you%20for%20an%20event." target="_blank" rel="noopener">Book on WhatsApp ▸</a>
+        <a class="btn" href="#mixes" data-go="mixes">Listen to Mixes</a>
+      </div>
+    </div>
+    <div class="disc-wrap">
+      <div class="ring"></div><div class="ring r2"></div>
+      <div class="disc"></div>
+      <div class="disc-label">AA</div>
+      <div class="arm"></div>
+    </div>
+  </div>
+
+  <div class="ticker"><div class="ticker-track">
+    <span>Live Sets</span><span>Weddings</span><span>Club Nights</span><span>Madhopur</span><span>Tent House</span><span>Decoration</span><span>Custom Remixes</span><span>Bhojpuri Bangers</span>
+    <span>Live Sets</span><span>Weddings</span><span>Club Nights</span><span>Madhopur</span><span>Tent House</span><span>Decoration</span><span>Custom Remixes</span><span>Bhojpuri Bangers</span>
+  </div></div>
+
+  <div class="wrap g4 stats">
+    <div class="panel stat reveal"><div class="n"><span class="count" data-to="100">0</span>+</div><div class="l">Live Gigs</div></div>
+    <div class="panel stat reveal d1"><div class="n"><span class="count" data-to="50">0</span>+</div><div class="l">Weddings</div></div>
+    <div class="panel stat reveal d2"><div class="n"><span class="count" data-to="5">0</span>+</div><div class="l">Years Mixing</div></div>
+    <div class="panel stat reveal d3"><div class="n"><span class="count" data-to="10">0</span>+</div><div class="l">Genres</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="page">
+  <div class="wrap split">
+    <div class="reveal">
+      <div class="photo">
+        <span class="mono">AA</span>
+        <img src="profile.png" alt="Aaditya Sah, DJ and owner" onerror="this.remove()">
+        <div class="badge">OWNER · DJ AADITYA</div>
+      </div>
+    </div>
+    <div class="about-text reveal d1">
+      <span class="eyebrow">// The DJ</span>
+      <h3>From Madhopur to the <span style="color:var(--neon)">whole floor</span></h3>
+      <p>I'm <strong>Aaditya Sah</strong>, known as <strong>DJ Aaditya</strong>, a DJ, tent house and wedding decoration specialist based in Madhopur, Rautahat, Nepal. I started behind the decks because I couldn't stand a dead dance floor, and that same obsession still drives me: getting people moving from the first song to the last.</p>
+      <p>I play weddings, private parties, club nights and live events, reading the crowd and moving from a Bhojpuri banger to an EDM drop without losing the energy. Every set is mixed live. We also handle <strong>tent house</strong> setups and <strong>full wedding decoration</strong>: lights, stage, mandap, seating and more.</p>
+      <div class="chips">
+        <span class="tag">Live Mixing</span><span class="tag">Beat Matching</span><span class="tag gold">Tent House</span><span class="tag gold">Wedding Decoration</span><span class="tag">MC Support</span>
+      </div>
+      <div class="contacts">
+        <a href="tel:+9779762802692">✆ 9762802692</a>
+        <a href="https://wa.me/9779762802692" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="#book" data-go="book" class="gold" style="color:var(--gold)">Book Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GENRES -->
+<section id="genres" class="page">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Sound Library</span><h2 class="sec-title">Genres</h2><div class="bar"></div><p class="sub">Local roots, global energy. Pick a vibe and I'll build the set around it.</p></div>
+    <div class="g3">
+      <div class="panel p-body genre reveal"><div class="ico">🔥</div><h3>Bhojpuri Bangers</h3><p>Dhamaka tracks that send every baraat straight into the dance.</p><div class="meter"><i style="--w:95%"></i></div></div>
+      <div class="panel p-body genre reveal d1"><div class="ico" style="border-color:var(--cyan)">🎶</div><h3>Maithili Vibes</h3><p>Folk-rooted beats and classic favourites, remixed for the modern floor.</p><div class="meter"><i style="--w:80%"></i></div></div>
+      <div class="panel p-body genre reveal d2"><div class="ico" style="border-color:var(--gold)">🇳🇵</div><h3>Nepali Pop Remix</h3><p>Your favourite Nepali hits reworked with fresh drops and deep bass.</p><div class="meter"><i style="--w:88%"></i></div></div>
+      <div class="panel p-body genre reveal"><div class="ico" style="border-color:var(--violet)">🎧</div><h3>Bollywood Mashups</h3><p>Hindi chartbusters blended into seamless, high-energy transitions.</p><div class="meter"><i style="--w:85%"></i></div></div>
+      <div class="panel p-body genre reveal d1"><div class="ico" style="border-color:var(--cyan)">⚡</div><h3>EDM & Big Room</h3><p>Festival-style builds and drops for club nights and late crowds.</p><div class="meter"><i style="--w:92%"></i></div></div>
+      <div class="panel p-body genre reveal d2"><div class="ico" style="border-color:var(--gold)">🌆</div><h3>Hip-Hop & Afro</h3><p>Groovy rhythms and rap-heavy sets for lounges and rooftop parties.</p><div class="meter"><i style="--w:72%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="page">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">What I Do</span><h2 class="sec-title">Services</h2><div class="bar"></div></div>
+    <div class="g3">
+      <div class="panel p-body reveal"><span class="num">01 //</span><h3 style="margin-top:12px">Wedding DJ</h3><p>Baraat, sangeet, reception and after-party, covered start to finish.</p><ul><li>Full event timeline</li><li>Requested song list</li><li>Sound & lights setup</li></ul></div>
+      <div class="panel p-body reveal d1"><span class="num">02 //</span><h3 style="margin-top:12px">Club & Party Nights</h3><p>High-energy sets that keep the floor packed until closing.</p><ul><li>Theme nights</li><li>Crowd-reading mixes</li><li>Late-night builds</li></ul></div>
+      <div class="panel p-body reveal d2"><span class="num">03 //</span><h3 style="margin-top:12px">Tent House</h3><p>Complete tent house solutions for weddings, functions and events.</p><ul><li>Tent & seating</li><li>Stage & lighting</li><li>Sound system</li></ul></div>
+      <div class="panel p-body reveal"><span class="num">04 //</span><h3 style="margin-top:12px">Wedding Decoration</h3><p>Full decoration packages from mandap to entrance and floral work.</p><ul><li>Mandap & stage decor</li><li>Floral arrangements</li><li>Theme & lighting</li></ul></div>
+      <div class="panel p-body reveal d1"><span class="num">05 //</span><h3 style="margin-top:12px">Custom Remixes</h3><p>Turn your song or idea into a club-ready track.</p><ul><li>Edits & extended mixes</li><li>Acapella mashups</li><li>Intro & outro drops</li></ul></div>
+      <div class="panel p-body reveal d2"><span class="num">06 //</span><h3 style="margin-top:12px">Events & Launches</h3><p>Corporate events, college fests, launches and private parties.</p><ul><li>Stage & sound</li><li>MC coordination</li><li>Live visuals on request</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- MIXES -->
+<section id="mixes" class="page">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Latest Drops</span><h2 class="sec-title">Mixes</h2><div class="bar"></div><p class="sub">Tap play to preview the vibe. Full mixes link to my channels.</p></div>
+    <div class="g3">
+      <div class="panel mix reveal">
+        <div class="mix-art a"><div class="t">Dhamaka<br>Wedding Mix</div><div class="eqbars"><i></i><i></i><i></i><i></i><i></i></div><button class="play" aria-label="Play">▶</button></div>
+        <div class="p-body"><h3>Dhamaka Wedding Mix Vol. 1</h3><p>Two hours of Bhojpuri and Maithili heat for baraat and reception.</p><div class="mix-meta"><span>2:04:00</span><span>Live Set</span></div></div>
+      </div>
+      <div class="panel mix reveal d1">
+        <div class="mix-art b"><div class="t">Night<br>Club Drops</div><div class="eqbars"><i></i><i></i><i></i><i></i><i></i></div><button class="play" aria-label="Play">▶</button></div>
+        <div class="p-body"><h3>Night Club Drops</h3><p>EDM builds, big room drops and a relentless tempo for late floors.</p><div class="mix-meta"><span>1:12:30</span><span>Club</span></div></div>
+      </div>
+      <div class="panel mix reveal d2">
+        <div class="mix-art c"><div class="t">Nepali<br>Remix Pack</div><div class="eqbars"><i></i><i></i><i></i><i></i><i></i></div><button class="play" aria-label="Play">▶</button></div>
+        <div class="p-body"><h3>Nepali Remix Pack</h3><p>Popular Nepali songs reimagined with fresh beats and deep basslines.</p><div class="mix-meta"><span>0:58:20</span><span>Remix</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section id="videos" class="page">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Live Footage</span><h2 class="sec-title">Videos</h2><div class="bar"></div></div>
+    <div class="g2 vids">
+      <div class="panel vbox reveal">
+        <video controls playsinline preload="metadata" src="video1.mp4"></video>
+        <div class="p-body"><h3>Live Setup Video</h3><p>Tent house and stage in action.</p></div>
+      </div>
+      <div class="panel vbox reveal d1">
+        <video controls playsinline preload="metadata" src="video-2.mp4"></video>
+        <div class="p-body"><h3>Decoration Video</h3><p>Wedding decoration and lighting.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GIGS -->
+<section id="gigs" class="page">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">On The Calendar</span><h2 class="sec-title">Upcoming Gigs</h2><div class="bar"></div></div>
+    <div class="gigs">
+      <div class="panel gig reveal"><div class="date"><b>TBA</b>DATE</div><div><h3>Wedding Sangeet Night</h3><p>Madhopur, Rautahat · Private event</p></div><span class="status">Booking Open</span></div>
+      <div class="panel gig reveal d1"><div class="date"><b>TBA</b>DATE</div><div><h3>Club Friday Takeover</h3><p>Rautahat / Birgunj · Club night</p></div><span class="status">Coming Soon</span></div>
+      <div class="panel gig reveal d2"><div class="date"><b>TBA</b>DATE</div><div><h3>Festival Opening Set</h3><p>Madhesh Province · Live stage</p></div><span class="status">Coming Soon</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="page">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Moments</span><h2 class="sec-title">Gallery</h2><div class="bar"></div><p class="sub">Stage, tent house, decoration and crowd shots.</p></div>
+    <div class="gallery reveal">
+      <div class="tile"><img src="gallery-1.jpg" alt="Main stage" onerror="this.remove()"><span>Main Stage</span></div>
+      <div class="tile"><img src="gallery-2.jpg" alt="Wedding floor" onerror="this.remove()"><span>Wedding Floor</span></div>
+      <div class="tile"><img src="gallery-3.jpg" alt="Club night" onerror="this.remove()"><span>Club Night</span></div>
+      <div class="tile"><img src="gallery-4.jpg" alt="Tent house setup" onerror="this.remove()"><span>Tent House Setup</span></div>
+      <div class="tile"><img src="gallery-5.jpg" alt="Wedding decoration" onerror="this.remove()"><span>Decoration</span></div>
+      <div class="tile"><img src="gallery-6.jpg" alt="Crowd" onerror="this.remove()"><span>Crowd</span></div>
+      <div class="tile"><img src="gallery-7.png" alt="After party" onerror="this.remove()"><span>After Party</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK -->
+<section id="book" class="page">
+  <div class="wrap split">
+    <div class="reveal">
+      <span class="eyebrow">Let's Make Noise</span>
+      <h2 class="sec-title" style="font-size:clamp(1.8rem,4vw,2.6rem);text-align:left">Book DJ Aaditya</h2>
+      <p class="sub" style="margin-left:0;text-align:left">Tell me the date, venue and vibe. I'll reply with availability and a quote, usually within 24 hours.</p>
+      <ul class="book-list">
+        <li>Weddings & private events</li><li>Club & party nights</li><li>Tent house & wedding decoration</li><li>Custom remixes & mashups</li><li>Sound & lighting setup</li>
+      </ul>
+    </div>
+    <form class="panel reveal d1" id="bookForm">
+      <div class="row2">
+        <div class="field"><label for="bn">Your name</label><input id="bn" required placeholder="Full name"></div>
+        <div class="field"><label for="bp">Phone</label><input id="bp" required placeholder="98XXXXXXXX"></div>
+      </div>
+      <div class="row2">
+        <div class="field"><label for="bt">Event type</label>
+          <select id="bt"><option>Wedding</option><option>Club Night</option><option>Private Party</option><option>Corporate / Launch</option><option>Tent House</option><option>Wedding Decoration</option><option>Custom Remix</option><option>Other</option></select></div>
+        <div class="field"><label for="bd">Event date</label><input id="bd" type="date"></div>
+      </div>
+      <div class="field"><label for="bm">Details</label><textarea id="bm" rows="4" placeholder="Venue, guests, music style, decoration needs…"></textarea></div>
+      <button type="submit" class="btn solid" style="width:100%">Send via WhatsApp ▸</button>
+      <p class="note">This opens WhatsApp with your details ready to send.</p>
+    </form>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="page">
+  <div class="wrap">
+    <div class="head reveal"><span class="eyebrow">Get In Touch</span><h2 class="sec-title">Contact</h2><div class="bar"></div></div>
+    <div class="g4">
+      <a class="panel cc reveal" href="https://wa.me/9779762802692" target="_blank" rel="noopener"><div class="ci">✆</div><div class="k">Call / WhatsApp</div><div class="v">9762802692</div></a>
+      <a class="panel cc reveal d1" href="mailto:djaaditya@sumithub.com"><div class="ci">✉</div><div class="k">Email</div><div class="v">djaaditya@sumithub.com</div></a>
+      <div class="panel cc reveal d2"><div class="ci">⌖</div><div class="k">Based In</div><div class="v">Madhopur, Rautahat<br>Nepal</div></div>
+      <div class="panel cc reveal d3"><div class="ci">◷</div><div class="k">Availability</div><div class="v">Daily · 10AM–9PM (NPT)</div></div>
+    </div>
+    <div class="socials reveal">
+      <a href="https://www.instagram.com/dj_aaditya" target="_blank" rel="noopener" aria-label="Instagram">IG</a>
+      <a href="https://www.tiktok.com/@dj_aaditya" target="_blank" rel="noopener" aria-label="TikTok">TT</a>
+      <a href="https://www.facebook.com/dj_aaditya" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <div class="logo"><span class="logo-dot"></span>DJ <b>AADITYA</b></div>
+      <p>Madhopur, Rautahat, Nepal · DJ · Tent House · Wedding Decoration · 9762802692</p>
+    </div>
+    <small>© 2026 DJ AADITYA · ALL RIGHTS RESERVED</small>
+  </div>
+</footer>
+
+<button class="top" id="backTop" aria-label="Back to top">↑</button>
+
+<script>
+const $=id=>document.getElementById(id);
+const pages=[...document.querySelectorAll('.page')];
+
+/* Routing (hash-based, works with back/forward and direct links) */
+function go(id,updateHash=true){
+  if(!$(id)||!$(id).classList.contains('page')) id='home';
+  pages.forEach(p=>p.classList.toggle('active',p.id===id));
+  document.querySelectorAll('[data-go]').forEach(a=>a.classList.toggle('active',a.dataset.go===id&&a.closest('nav')));
+  if(updateHash) history.replaceState(null,'','#'+id);
+  window.scrollTo({top:0,behavior:'auto'});
+  $('mobile').classList.remove('open');
+  $('menuBtn').textContent='☰';
+  document.querySelectorAll('.page.active video').forEach(v=>v.pause());
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('[data-go]');
+  if(!a)return;
+  e.preventDefault();
+  go(a.dataset.go);
+});
+addEventListener('hashchange',()=>go(location.hash.slice(1),false));
+go(location.hash.slice(1)||'home',false);
+
+/* Mobile menu, closes on outside click */
+$('menuBtn').onclick=e=>{
+  e.stopPropagation();
+  const open=$('mobile').classList.toggle('open');
+  $('menuBtn').textContent=open?'✕':'☰';
+};
+document.addEventListener('click',e=>{
+  if(!$('mobile').contains(e.target)&&e.target!==$('menuBtn')){
+    $('mobile').classList.remove('open');$('menuBtn').textContent='☰';
+  }
+});
+
+/* Scroll: nav state, progress bar, back-to-top */
+addEventListener('scroll',()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  $('progress').style.width=(h>0?scrollY/h*100:0)+'%';
+  $('nav').classList.toggle('scrolled',scrollY>30);
+  $('backTop').classList.toggle('show',scrollY>500);
+},{passive:true});
+$('backTop').onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+
+/* Reveal + counters */
+function runCount(el){
+  if(el.dataset.done)return;el.dataset.done=1;
+  const t=+el.dataset.to,st=performance.now();
+  (function f(n){const p=Math.min((n-st)/1500,1);el.textContent=Math.round(t*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(st);
+}
+const io=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');
+  e.target.querySelectorAll('.count').forEach(runCount);
+  io.unobserve(e.target);
+}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* Typed tagline */
+const phrases=['Madhopur · Rautahat · Nepal','Live Sets · Weddings · Club Nights','DJ · Tent House · Decoration','Call 9762802692'];
+let pi=0,ci=0,del=false;
+(function type(){
+  const el=$('typed'),p=phrases[pi];
+  el.innerHTML=p.slice(0,ci).replace(/</g,'&lt;')+'<span class="caret"></span>';
+  if(!del&&ci<p.length){ci++;setTimeout(type,70)}
+  else if(!del){del=true;setTimeout(type,1500)}
+  else if(ci>0){ci--;setTimeout(type,30)}
+  else{del=false;pi=(pi+1)%phrases.length;setTimeout(type,250)}
+})();
+
+/* Mix preview toggle (visual only, no audio) */
+document.querySelectorAll('.mix .play').forEach(btn=>btn.onclick=()=>{
+  const card=btn.closest('.mix'),on=!card.classList.contains('playing');
+  document.querySelectorAll('.mix').forEach(m=>{m.classList.remove('playing');m.querySelector('.play').textContent='▶'});
+  if(on){card.classList.add('playing');btn.textContent='❚❚'}
+});
+
+/* Booking via WhatsApp (URL-encoded so & and line breaks work) */
+$('bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim()||'-';
+  const msg=[
+    '*NEW BOOKING REQUEST*',
+    'Name: '+v('bn'),
+    'Phone: '+v('bp'),
+    'Event: '+v('bt'),
+    'Date: '+v('bd'),
+    '',
+    'Details: '+v('bm')
+  ].join('\n');
+  window.open('https://wa.me/9779762802692?text='+encodeURIComponent(msg),'_blank','noopener');
+});
+
+/* Custom cursor (desktop only) */
+if(matchMedia('(pointer:fine)').matches){
+  const cur=$('cursor');let mx=0,my=0,cx=0,cy=0;
+  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  (function loop(){cx+=(mx-cx)*.2;cy+=(my-cy)*.2;cur.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+  document.querySelectorAll('a,button,input,select,textarea,.panel,.tile').forEach(el=>{
+    el.addEventListener('mouseenter',()=>cur.classList.add('hover'));
+    el.addEventListener('mouseleave',()=>cur.classList.remove('hover'));
+  });
+}
+
+/* Canvas background: rising particles + waveform */
+(function(){
+  const c=$('fx'),x=c.getContext('2d');let W,H,P=[];
+  function size(){
+    W=c.width=innerWidth;H=c.height=innerHeight;
+    P=Array.from({length:Math.min(80,Math.floor(W/18))},()=>({
+      x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.4,vy:-(Math.random()*.6+.1),
+      r:Math.random()*2+.5,c:Math.random()>.5?'255,46,136':'34,228,255'}));
+  }
+  size();addEventListener('resize',size);
+  let t=0;
+  (function draw(){
+    t+=.016;x.clearRect(0,0,W,H);
+    for(let k=0;k<3;k++){
+      x.beginPath();
+      for(let i=0;i<=W;i+=8){
+        const y=H*.85+Math.sin(i*.008+t*(1.2+k*.4))*(16+k*9)*Math.sin(t*.7+k)+Math.sin(i*.02+t*2)*5;
+        i?x.lineTo(i,y):x.moveTo(i,y);
+      }
+      x.strokeStyle=k===1?'rgba(34,228,255,.22)':'rgba(255,46,136,.22)';
+      x.lineWidth=2;x.shadowBlur=12;x.shadowColor=x.strokeStyle;x.stroke();
+    }
+    x.shadowBlur=0;
+    P.forEach(p=>{
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.y<-10){p.y=H+10;p.x=Math.random()*W}
+      if(p.x<0||p.x>W)p.vx*=-1;
+      x.beginPath();x.arc(p.x,p.y,p.r,0,6.283);x.fillStyle=`rgba(${p.c},.7)`;x.fill();
+    });
+    requestAnimationFrame(draw);
+  })();
+})();
+</script>
+</body>
+</html>
